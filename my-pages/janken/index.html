@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>じゃんけん</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: Kosugi Maru;
+            background-color: cornsilk;
+            font-size: large;
+        }
+        button {
+            font-family:Kosugi Maru; /*htmlのフォントと一緒*/
+            width: 100px;
+            height: 30px;
+        }
+        #start {
+            background-color: lightgreen;
+            border-color: lightgreen;
+        }
+        #pa {
+            background-color: #90EE90;
+            border-color: #32CD32; /*パーに合う色*/
+            width: 140px;
+            height: 50px; /*すこしでかめ*/
+            font-size: larger;
+        }
+        #tyoki {
+            background-color: 	#f48060;
+            border-color: #CD853F; /*色の参考 Chatgpt*/
+            width: 140px;
+            height: 50px; 
+            font-size: larger;
+        }
+        #gu {
+            background-color:#87CEFA;
+            border-color:#4682B4; /*色の参考 Chatgpt*/
+            width: 140px;
+            height: 50px; 
+            font-size: larger;
+        }
+        #checked {
+            background-color: gray;
+            border-color: black;
+            color:white;
+            width: 120px;
+            height: 50px; /*使いまわし（（*/
+        }
+        #no {
+            background-color: rgb(202, 101, 101);
+            border-color: rgb(237, 107, 107);
+            color:white;
+            width: 120px;
+            height: 50px;
+        }
+        #reset {
+            background-color: lightgreen;
+            border-color: green;
+            color:black;
+            width: 120px;
+            height: 50px;
+        }
+        .startmenu[hidden] {
+            display: none;
+        }
+        .jankenselect[hidden] {
+            display: none;
+        }
+        .ok[hidden] {
+            display: none;
+        }
+        .result[hidden] {
+            display: none;
+        }
+    </style> 
+</head>
+<body>
+    <div class="startmenu">
+    <h1>じゃんけん</h1>
+    <p>このサイトでは、botと、じゃんけんをすることができます！</p>
+    <button id="start" onclick="start()">スタート！</button>
+    </div>
+    <div class="jankenselect">
+        <h1>何を選ぶ？</h1>
+        <button id="gu" onclick="process(`gu`)">グー✊</button>
+        <button id="tyoki" onclick="process(`tyoki`)">チョキ✌</button>
+        <button id="pa" onclick="process(`pa`)">パー✋</button>
+    </div>
+    <div class="ok">
+        <h1 id="put"></h1>
+        <button id="checked" onclick="starts()">これで決定！</button>
+        <button id="no" onclick="no()">別の手にする</button>
+    </div>
+    <div class="result">
+        <h1>じゃんけんの結果は</h1>
+        <h3 id="kekkas"></h3>
+        <button id="reset" onclick="loop()">もう一度</button>
+    </div>
+<script>
+    //start
+    let youhand = null;
+    let enemyhand = null;//constを使えばいいが、もう一度機能をつけるためletで行く。
+    let win = null;
+    hide("startmenu",false)
+    hide("jankenselect",true) 
+    hide("ok",true)
+    hide("result",true)
+
+    function hide(id,or) {
+        document.querySelector("." + id).hidden = or;
+    }
+    function message(ids,message) {
+        document.getElementById(ids).textContent = message;
+    }
+    function start() {
+        hide("startmenu",true)
+        hide("jankenselect",false)
+    }
+    function process(kekka) {
+        if (kekka === "gu") {
+            youhand = "グー";
+            check()
+        } else if (kekka === "tyoki") {
+            youhand = "チョキ"
+            check()
+        } else if (kekka === "pa") {
+            youhand = "パー"
+            check()
+        }
+    } 
+    function check() {
+        hide("jankenselect",true)
+        hide("ok",false)
+        message("put",youhand + "でいいですか？")
+    }
+    function no() {
+        hide("ok",true)
+        hide("jankenselect",false)
+    }
+    function starts() {
+        hide("ok",true)
+        hide("result",false)
+        enemyhand = Math.floor(Math.random() * 3);
+        if (enemyhand === 0) {
+            enemyhand = "グー"
+        } else if (enemyhand === 1) {
+            enemyhand = "チョキ"
+        } else if (enemyhand === 2) {
+            enemyhand = "パー"
+        }
+
+        if (youhand === "グー") {
+            if (enemyhand === "グー") {
+                win = "引き分け"
+            } else if (enemyhand === "チョキ") {
+                win = "勝ち"
+            } else if (enemyhand === "パー") {
+                win = "負け"
+            }
+        } else if (youhand === "チョキ") {
+            if (enemyhand === "グー") {
+                win = "負け"
+            } else if (enemyhand === "チョキ") {
+                win = "引き分け"
+            } else if (enemyhand === "パー") {
+                win = "勝ち"
+            }
+        } else if (youhand === "パー") {
+            if (enemyhand === "グー") {
+                win = "勝ち"
+            } else if (enemyhand === "チョキ") {
+                win = "負け"
+            } else if (enemyhand === "パー") {
+                win = "引き分け"
+            }
+        }
+        if (win === "引き分け") {
+            document.getElementById("kekkas").textContent = "あなたの手は" + youhand + "で、Botの手は" + enemyhand + "なので、引き分けです！"
+        } else if (win === "負け") {
+            document.getElementById("kekkas").textContent = "あなたの手は" + youhand + "で、Botの手は" + enemyhand + "なので、あなたの負けです..."
+        } else {
+            document.getElementById("kekkas").textContent = "あなたの手は" + youhand + "で、Botの手は" + enemyhand + "なので、あなたの" + win + "です！"
+        }
+        }
+    function loop() {
+        youhand = null;
+        enemyhand = null;
+        win = null;
+        hide("startmenu",true)
+        hide("jankenselect",false) 
+        hide("ok",true)
+        hide("result",true)
+    }
+</script>
+</body>
+</html>
