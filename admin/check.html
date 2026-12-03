@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru:wght@400;700&display=swap" rel="stylesheet">
+  <title>ログイン確認</title>
+  <style>
+    body {
+        font-family: Kosugi Maru;
+        font-size: large;
+        background-color: bisque;
+        color: rgb(88, 88, 88)
+    }
+  </style>
+</head>
+<body>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const userid = params.get("UserID")
+        const password = params.get("Password") 
+        if (userid === "Hiromu0623" && password === "Hiromukun") {
+           window.location.href = 'https://hiromu0623.pages.dev/admin/admin.html';
+        }  else if (userid === "mican540" && password === "mican") {
+          window.location.href = 'https://hiromu0623.pages.dev/admin/admin.html';
+        } else {
+          window.location.href = 'https://hiromu0623.pages.dev/admin/#failed';
+        }
+    </script>
+</body>
+</html>
