@@ -1,0 +1,217 @@
+body {
+            background-color: rgb(170, 170, 170);
+            font-family: "M Plus Rounded 1c";
+        }
+        h1, h2, h3, h4, h5 {
+            text-align: center; /*h1~h5までの位置を真ん中に指定*/
+        }
+        button {
+            display: block;
+            margin: 0 auto;
+            font-family: LINE Seed JP;
+        }
+        input {
+            display: block;
+            margin: 0 auto;
+            font-family: Sawarabi Gothic;
+            border-radius: 20px;
+            border: none;
+        }
+        #start_btn {
+            background-color: skyblue;
+            border-radius: 50px;
+            border: none;
+            height: 40px;
+            width: 100px; /*AIちょい使用*/
+        }
+        #start_btn:hover {
+            background-color: rgb(92, 196, 236);
+        }
+        #start_btn:active {
+            background-color: rgb(92, 92, 255);
+        }
+        #problem_num {
+            width: 50px;
+            height: 20px;
+        }
+        .set_div {
+            display: flex;
+            justify-content: center;
+        }
+        .set_div button {
+            margin: 10px;
+        }
+        #easy_btn {
+            background-color: lightgreen;
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 100px;
+        }
+        #easy_btn:hover {
+            background-color: rgb(107, 242, 107);
+        }
+        #easy_btn:active {
+            background-color: rgb(0, 254, 0);
+        }
+        #normal_btn {
+            background-color: lightblue;
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 100px;
+        }
+        #normal_btn:hover {
+            background-color: rgb(107, 217, 254);
+        }
+        #normal_btn:active {
+            background-color: rgb(27, 189, 243);
+        }
+        #hard_btn {
+            background-color: lightcoral;
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 100px;
+        }
+        #hard_btn:hover {
+            background-color: rgb(237, 93, 93);
+        }
+        #hard_btn:active {
+            background-color: rgb(254, 28, 28);
+        }
+        #all_btn {
+            background-color: lightpink;
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 100px;
+        }
+        #all_btn:hover {
+            background-color: rgb(254, 126, 145);
+        }
+        #all_btn:active {
+            background-color: rgb(245, 69, 95);
+        }
+        .start_menu[hidden] {
+            display: none;
+        }
+        .problem_menu[hidden] {
+            display: none;
+        }
+        #answer_send_btn {
+            background-color: lightgreen;
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 100px;
+        }
+        #answer_send_btn:hover {
+            background-color: rgb(96, 241, 96);
+        }
+        #answer_send_btn:active {
+            background-color: green;
+        }
+        .correct_answer_check[hidden] {
+            display: none;
+        }
+        #next_question_btn {
+            background-color: lightyellow;
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 100px;
+        }
+        #next_question_btn:hover {
+            background-color: rgb(251, 251, 165);
+        }
+        #next_question_btn:active {
+            background-color: yellow
+        }
+        #exit_btn {
+            background-color: rgb(121, 255, 255);
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 100px;
+        }
+        #exit_btn:hover {
+            background-color: rgb(66, 251, 251);
+        }
+        #exit_btn:active {
+            background-color: aqua;
+        }
+        .exit_check[hidden] {
+            display: none;
+        }
+        #exit_yes {
+            background-color: rgb(227, 227, 227);
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 100px;
+        }
+        #exit_yes:hover {
+            background-color: rgb(196, 195, 195)
+        }
+        #exit_yes:active {
+            background-color: rgb(180, 180, 180);
+        }
+        #exit_no {
+            background-color: lightgreen;
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 100px;
+        }
+        #exit_no:hover {
+            background-color: rgb(112, 237, 112);
+        }
+        #exit_no:active {
+            background-color: rgb(72, 234, 72);
+        }
+        .exit_div {
+            display: flex;
+            justify-content: center;
+        }
+        .exit_div button {
+            margin: 10px;
+        }
+        .result_menu[hidden] {
+            display: none;
+        }
+        .all_div[hidden] {
+            display: none;
+        }
+        .next_btn[hidden] {
+            display: none;
+        }
+        .end_btns[hidden] {
+            display: none;
+        }
+        #retry_menu_btn {
+            background-color: lightblue;
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 150px;
+        }
+        #retry_menu_btn:hover {
+            background-color: rgb(136, 208, 232);
+        }
+        #retry_menu_btn:active {
+            background-color:rgb(92, 197, 232);
+        }
+        #retry_btn {
+            background-color: lightgreen;
+            border-radius: 35px;
+            border: none;
+            height: 40px;
+            width: 150px;
+        }
+        #retry_btn:hover {
+            background-color: rgb(109, 232, 109)
+        }
+        #retry_btn:active {
+            background-color: rgb(0, 255, 0)
+        }

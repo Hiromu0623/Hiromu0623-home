@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hiromu0623のホームページです。">
+   <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP&family=M+PLUS+Rounded+1c&family=Sawarabi+Gothic&display=swap" rel="stylesheet">
+    <title>計算クイズ！</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="start_menu">
+    <h1>計算クイズ！</h1>
+    <h3>問題数(通常 : 10問)</h3>
+    <input type="number" id="problem_num" placeholder="10" min="1" step="1" max="30" value="10">
+    <h3>難しさ</h3>
+    <div class="set_div">
+        <button id="easy_btn" onclick="set_diff(`かんたん`)">かんたん</button>
+        <button id="normal_btn" onclick="set_diff(`ふつう`)">ふつう</button>
+        <button id="hard_btn" onclick="set_diff(`難しい`)">難しい</button>
+        <button id="all_btn" onclick="set_diff(`すべて`)">すべて(混合)</button>
+    </div>
+    <h3 id="now_diff_text">現在の難易度 : すべて</h3>
+    <div style="padding-top: 24px;">
+        <button id="start_btn" type="submit" onclick="start()">スタート</button>
+    </div>
+    <h1 id="start_log"></h1>
+    </div>
+    <div class="problem_menu">
+        <h1 id="question_num"></h1>
+        <h3 id="question_text"></h2>
+        <input id="question_input" type="text" placeholder="XXXXXX" value="">
+        <div style="padding-top: 24px;">
+        <button id="answer_send_btn" type="submit" onclick="answer_send()">回答!</button>
+        <div style="padding-top: 24px;">
+        <button id="exit_btn" onclick="end(`途中_question`)">終了する</button>
+        </div>
+        <h2 id="failed_text_problem"></h2>
+        </div>
+    </div>
+    <div class="correct_answer_check">
+        <h1 id="correct_text"></h1>
+        <h1 id="answer_text"></h1>
+        <h1>解説</h1>
+        <h1 id="explanation_text"></h1>
+        <div class="next_btn">
+        <button id="next_question_btn" onclick="problem_start()">次の問題へ</button>
+        </div>
+        <div class="end_btns">
+            <button id="next_question_btn" onclick="result()">結果を見る</button>
+        </div>
+        <div style="padding-top: 24px;">
+        <button id="exit_btn" onclick="end(`途中_check`)">終了する</button>
+        </div>
+    </div>
+    <div class="exit_check">
+        <h1>本当に終了しますか？</h1>
+        <div class="exit_div">
+        <button id="exit_no" onclick="end_check(`いいえ`)">いいえ</button>
+        <button id="exit_yes" onclick="end_check(`はい`)">はい</button>
+        </div>
+    </div>
+    <div class="result_menu">
+        <h1>クイズの結果！</h1>
+        <div class="all_div">
+            <h2>出た難易度</h2>
+            <h3 id="all_easy_text">かんたん : 0回</h3>
+            <h3 id="all_normal_text">ふつう : 0回</h3>
+            <h3 id="all_hard_text">難しい : 0回</h3>
+        </div>
+        <h1 id="problem_number">0問中</h1>
+        <h2 id="problem_correct">0問正解</h2>
+        <h2 id="problem_incorrect">0問不正解</h2>
+        <button id="retry_menu_btn" onclick="retry(`menu`)">メニューに戻る</button>
+        <div style="margin-top: 24px;">
+        <button id="retry_btn" onclick="retry(`retry`)">もう一度</button>
+        </div>
+    </div>
+    <script src="main.js"></script>
+    <script src="problem.js"></script>
+    <script src="shortcat.js"></script>
+</body>
+</html>
