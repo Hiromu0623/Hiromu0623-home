@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Hiromu0623のサイトの更新履歴を見ます。">
+    <link rel="icon" type="image/jpg" href="..\logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru:wght@400;700&display=swap" rel="stylesheet">
+	<title>Hiromu0623 - 更新履歴</title>
+	<style>
+        body {
+            font-family: Kosugi Maru;
+            background-color: white;
+            text-align: center;
+            font-size: large;
+        }
+        .menup {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            text-align: center;
+        }
+        .menus {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+        .menup[hidden] {
+            display: none;
+        }
+        .menus[hidden] {
+            display: none;
+        }
+        @media (max-width: 700px) {
+            .menup {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+        .pc[hidden] {
+            display: none;
+        }
+        .mobilea[hidden] {
+            display: none;
+        }
+        .pc,
+        .mobilea {
+            margin-bottom: 30px;
+        }
+        @media (max-width: 700px) {
+            body {
+                padding: 0 12px;
+                box-sizing: border-box;
+            }
+            .mobilea h5 {
+                max-width: 520px;
+                margin: 8px auto 16px;
+                font-size: 1rem;
+                font-weight: normal;
+                line-height: 1.7;
+                text-align: left;
+            }
+        }
+        a:hover {
+            color: gray;
+        }
+        a:active {
+            color: black
+        }
+        img {
+            height: 50px;
+            width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="pc">
+        <a href="https://youtube.com/channel/UCH2TTFqiOsHcvd2Ra3WbZag"><img src="YouTube.jfif"></a>
+        <a href="https://discord.com/users/1488322044335755294"><img src="Discord.png"></a>
+        <a href="https://www.roblox.com/ja/users/8374493600/profile"><img src="Roblox.jfif"></a>
+    </div>
+    <div class="mobilea">
+        <a href="https://youtube.com/channel/UCH2TTFqiOsHcvd2Ra3WbZag"><img src="YouTube.jfif" ></a>
+        <a href="https://discord.com/users/1488322044335755294"><img src="Discord.png"></a>
+        <a href="https://www.roblox.com/ja/users/8374493600/profile"><img src="Roblox.jfif"></a>
+    </div>
+     <div class="menup">
+        <a href="../index.html">ホームぺージ</a>
+        <a href="../scratch/index.html">Scratch</a>
+        <a href="../discord/index.html">Discord</a>
+        <a href="../my-pages/index.html">自分が作ったページ</a>
+        <a href="../youtube/index.html">YouTube</a>
+        <a href="../roblox/index.html">Roblox</a>
+        <a href="../link/index.html">リンク集</a>
+        <a href="../update/index.html">更新履歴</a>
+        <a href="../admin/index.html">管理者・関係者メニュー</a>
+    </div>
+    <div class="menus">
+        <a href="../index.html">ホームぺージ</a>
+        <a href="../scratch/index.html">Scratch</a>
+        <a href="../discord/index.html">Discord</a>
+        <a href="../my-pages/index.html">自分が作ったページ</a>
+        <a href="../youtube/index.html">YouTube</a>
+        <a href="../roblox/index.html">Roblox</a>
+        <a href="../link/index.html">リンク集</a>
+        <a href="../update/index.html">更新履歴</a>
+        <a href="../admin/index.html">管理者・関係者メニュー</a>
+    </div>
+    <script>
+        function updateMenu() {
+            const Mobile = /iPhone|Android.+Mobile/i.test(navigator.userAgent)
+                || window.matchMedia("(max-width: 700px)").matches;
+            document.querySelector(".menup").hidden = Mobile;
+            document.querySelector(".mobilea").hidden = !Mobile;
+            document.querySelector(".pc").hidden = Mobile;
+            document.querySelector(".menus").hidden = !Mobile;
+        }
+
+        updateMenu();
+        window.addEventListener("resize", updateMenu);
+    </script>
+</body>
+</html>
