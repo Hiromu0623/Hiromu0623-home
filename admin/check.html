@@ -9,7 +9,7 @@
     body {
         font-family: Kosugi Maru;
         font-size: large;
-        background-color: bisque;
+        background-color: white;
         color: rgb(88, 88, 88)
     }
   </style>
@@ -20,13 +20,13 @@
         const userid = params.get("UserID")
         const password = params.get("Password") 
         if (userid === "Hiromu0623" && password === "Hiromukun") {
-           window.location.href = 'https://hiromu0623.pages.dev/admin/admin.html';
+           window.location.href = 'admin-panel/admin.html';
         }  else if (userid === "mican540" && password === "mican") {
-          window.location.href = 'https://hiromu0623.pages.dev/admin/admin.html';
+          window.location.href = 'admin-panel/admin.html';
         } else if (userid === "みかんおいしい" && password === "micankun"){
-          window.location.href = "https://hiromu0623.pages.dev/admin/admin.html"
+          window.location.href = "admin-panel/admin.html"
         } else {
-          window.location.href = 'https://hiromu0623.pages.dev/admin/#failed';
+          window.location.href = 'index.html#failed';
         }
     </script>
 </body>

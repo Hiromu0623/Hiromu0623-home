@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="管理者パネル内の数数えです。">
+    <link rel="icon" type="image/jpg" href="..\logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru:wght@400;700&display=swap" rel="stylesheet">
+	<title>Hiromu0623 - 数数え : 管理者パネル</title>
+    <style>
+        body {
+            font-family: "Kosugi Maru", sans-serif;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>数数え</h1>
+    <input id="number_input" type="number" value="0" placeholder="ここに元の数字を入力">
+    <br><button onclick="number_update()">完了</button>
+    <p id="Test"></p>
+    <script>
+        function number_update() {
+            const number = document.getElementById("number_input").value;
+            document.getElementById("Test").textContent = number
+        }
+    </script>
+</body>
+</html>
