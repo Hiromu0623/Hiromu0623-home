@@ -16,18 +16,33 @@
 </head>
 <body>
     <script>
-        const params = new URLSearchParams(window.location.search);
-        const userid = params.get("UserID")
-        const password = params.get("Password") 
-        if (userid === "Hiromu0623" && password === "Hiromukun") {
-           window.location.href = 'admin-panel/admin.html';
-        }  else if (userid === "mican540" && password === "mican") {
-          window.location.href = 'admin-panel/admin.html';
-        } else if (userid === "みかんおいしい" && password === "micankun"){
-          window.location.href = "admin-panel/admin.html"
-        } else {
-          window.location.href = 'index.html#failed';
-        }
-    </script>
+  const params = new URLSearchParams(window.location.search);
+  const userid = params.get("UserID");
+  const password = params.get("Password");
+
+  // 許可するIDとパスワードの組み合わせ
+  const users = {
+    "Hiromu0623": "Hiromukun",
+    "mican540": "mican",
+
+  };
+
+  // IDが存在し、パスワードが一致するかチェック
+  if (users[userid] && users[userid] === password) {
+    // トークンに埋め込むデータ（誰がログインしたか・有効期限1時間）
+    const tokenData = {
+      user: userid,
+      exp: Date.now() + 1000 * 60 * 60 // 1時間後のタイムスタンプ
+    };
+
+    // データをトークン文字列に変換
+    const token = btoa(encodeURIComponent(JSON.stringify(tokenData)));
+
+    // URLの後ろに ?token=... をつけて管理者メニューへ移動
+    window.location.href = `admin-panel/admin.html?token=${token}`;
+  } else {
+    window.location.href = 'index.html#failed';
+  }
+</script>
 </body>
 </html>

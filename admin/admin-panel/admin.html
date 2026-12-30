@@ -7,9 +7,35 @@
     <link rel="icon" type="image/jpg" href="..\..\logo.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru:wght@400;700&display=swap" rel="stylesheet">
 	<title>Hiromu0623 - 関係者ログイン</title>
+    <script>
+        // 画面が表示される前にURLのトークンをチェック
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+
+        if (!token) {
+            // トークンがなければログイン画面へ戻す
+            window.location.href = '../index.html#failed-notToken';
+        } else {
+            try {
+                // トークンからデータを取り出す
+                const data = JSON.parse(decodeURIComponent(atob(token)));
+
+                // 有効期限が切れていないかチェック
+                if (Date.now() > data.exp) {
+                    window.location.href = '../index.html#failed-timelimted';
+                }
+                
+                // 正常ならユーザー名を保存
+                window.loginUser = data.user;
+            } catch (e) {
+                // 不正なトークンなら戻す
+                window.location.href = '../index.html#failed-fraud-token';
+            }
+        }
+    </script>
 	<style>
         body {
-            font-family: Kosugi Maru;
+            font-family: 'Kosugi Maru', sans-serif;
             background-color: white;
             text-align: center;
             font-size: large;
@@ -20,7 +46,7 @@
             height: 50px;
             width: 100px;
             border: none;
-            border-radius: 10px
+            border-radius: 10px;
         }
         #number_btn:hover {
             background-color: rgb(158, 158, 158);
@@ -34,11 +60,21 @@
 </head>
 <body>
     <h1>管理者メニュー</h1>
-    <button id="number_btn" onclick="redirect(`number/index.html`)">数数え</button>
-    <br><a href="../index.html">元のページへ</a>
+    <p style="font-size: medium; color: gray;">ログイン中: <span id="user-display"></span></p>
+    
+    <button id="number_btn" onclick="redirect('number/index.html')">数数え</button>
+    <br><br>
+    <a href="../index.html">元のページへ</a>
+
     <script>
+        // ログイン中のユーザーIDを表示
+        if (window.loginUser) {
+            document.getElementById("user-display").textContent = window.loginUser;
+        }
+
+        // 移動先のURLにもトークンを引き継いで移動する
         function redirect(url) {
-                location.href = url
+            location.href = `${url}?token=${token}`; 
         }
     </script>
 </body>

@@ -7,23 +7,153 @@
     <link rel="icon" type="image/jpg" href="..\logo.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru:wght@400;700&display=swap" rel="stylesheet">
 	<title>Hiromu0623 - 数数え : 管理者パネル</title>
+    <script>
+        // 画面が表示される前にURLのトークンをチェック
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+
+        if (!token) {
+            // トークンがなければログイン画面へ戻す
+            window.location.href = '../../index.html#failed-notToken';
+        } else {
+            try {
+                // トークンからデータを取り出す
+                const data = JSON.parse(decodeURIComponent(atob(token)));
+
+                // 有効期限が切れていないかチェック
+                if (Date.now() > data.exp) {
+                    window.location.href = '../../index.html#failed-timelimted';
+                }
+                
+                // 正常ならユーザー名を保存
+                window.loginUser = data.user;
+            } catch (e) {
+                // 不正なトークンなら戻す
+                window.location.href = '../../index.html#failed-fraud-token';
+            }
+        }
+    </script>
     <style>
         body {
             font-family: "Kosugi Maru", sans-serif;
             text-align: center;
         }
-
-    </style>
+        #up_btn {
+            background-color: pink;
+            border: none;
+            border-radius: 10px;
+            height: 50px;
+            width: 100px;
+        }
+        #up_btn:hover {
+            background-color: rgb(252, 131, 151);
+            cursor: pointer;
+        }
+        #up_btn:active {
+            background-color: red;
+        }
+        #down_btn {
+            background-color: lightblue;
+            border: none;
+            border-radius: 10px;
+            height: 50px;
+            width: 100px;
+        }
+        #down_btn:hover {
+            background-color: rgb(121, 203, 231);
+            cursor: pointer;
+        }
+        #down_btn:active {
+            background-color: blue
+        }
+        #settingTo_btn {
+            margin-top: 20px;
+            background-color: lightgreen;
+            border: none;
+            border-radius: 10px;
+            height: 50px;
+            width: 100px;
+        }
+        #settingTo_btn:hover {
+            background-color: rgb(89, 232, 89);
+            cursor: pointer;
+        }
+        #settingTo_btn:active {
+            background-color: green;
+        }
+        #input_holder {
+            height: 60px;
+            width: 100px;
+            font-size: 40px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        #setting_ok {
+            margin-top: 20px;
+            background-color: lightgreen;
+            border: none;
+            border-radius: 10px;
+            height: 50px;
+            width: 100px;
+        }
+        #setting_ok:hover {
+            background-color: rgb(89, 232, 89);
+            cursor: pointer;
+        }
+        #setting_ok:active {
+            background-color: green;
+        }
+        </style>
 </head>
 <body>
+    <div class="start">
     <h1>数数え</h1>
-    <input id="number_input" type="number" value="0" placeholder="ここに元の数字を入力">
-    <br><button onclick="number_update()">完了</button>
-    <p id="Test"></p>
+    <button onclick="number(`up`)" id="up_btn">↑</button>
+    <h1 id="now_number">0</h1>
+    <button onclick="number(`down`)" id="down_btn">↓</button>
+    <br>
+    <button id="settingTo_btn" onclick="setting()">設定</button>
+    </div>
+    <div class="settings">
+        <h1>数の変更</h1>
+        <input type="number" min="0" placeholder="0" id="input_holder">
+        <br>
+        <button id="setting_ok" onclick="settingOk()">OK</button>
+        <p id="err_log" style="color: red;"></p>
+    </div>
+    <button onclick="back()" style="font-size: 20px; margin-top: 20px;">戻る</button>
     <script>
-        function number_update() {
-            const number = document.getElementById("number_input").value;
-            document.getElementById("Test").textContent = number
+        document.querySelector(".start").hidden = false;
+        document.querySelector(".settings").hidden = true;
+        let count = 0;
+        function number(dotti) {
+            if (dotti === "up") {
+                count++
+            } else if (dotti === "down") {
+                if (count - 1 < 0) return;
+                count--
+            }
+            document.getElementById("now_number").textContent = count
+        }
+        function setting() {
+            document.querySelector(".start").hidden = true;
+            document.querySelector(".settings").hidden = false;
+            document.getElementById("input_holder").value = count
+            document.getElementById("err_log").textContent = ""
+        }
+        function settingOk() {
+            const numbers = document.getElementById("input_holder")
+            if (numbers.value < 0) {
+                document.getElementById("err_log").textContent = "0以上で入力してください。"
+                return;
+            }
+            count = numbers.value
+            document.getElementById("now_number").textContent = count
+            document.querySelector(".start").hidden = false;
+            document.querySelector(".settings").hidden = true;
+        }
+        function back() {
+            location.href = `../admin.html?token=${token}`
         }
     </script>
 </body>
