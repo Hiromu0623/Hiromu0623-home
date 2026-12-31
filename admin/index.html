@@ -118,6 +118,18 @@
         // #failed または ?failed のどちらかがあれば表示する
         const status = location.hash.slice(1); // "failed"
 
+        if (status) {
+            err(status)
+        }
+
+        
+    }
+
+    // ページ読み込み時とURL変化時の両方でチェック
+    checkError();
+    window.addEventListener('hashchange', checkError);
+
+    function err(Err_log) {
         if (status === "failed-notToken") {
             document.getElementById("err").textContent = "トークンが存在しません。"
         }
@@ -127,13 +139,13 @@
         if (status === "failed-fraud-token") {
             document.getElementById("err").textContent = "不正なトークンです。"
         }
-
-        
+        if (status === "failed") {
+            document.getElementById("err").textContent = "ユーザー名またはパスワードが正しくありません。"
+        }
+        setTimeout(() => {
+            document.getElementById("err").textContent = ""
+        }, 2000);
     }
-
-    // ページ読み込み時とURL変化時の両方でチェック
-    checkError();
-    window.addEventListener('hashchange', checkError);
 </script>
 
 
