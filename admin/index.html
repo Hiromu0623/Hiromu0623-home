@@ -130,21 +130,21 @@
     window.addEventListener('hashchange', checkError);
 
     function err(Err_log) {
-        if (status === "failed-notToken") {
+        if (Err_log === "failed-notToken") {
             document.getElementById("err").textContent = "トークンが存在しません。"
         }
-        if (status === "failed-timelimted") {
+        if (Err_log === "failed-timelimted") {
             document.getElementById("err").textContent = "トークンの有効期限が切れています。"
         }
-        if (status === "failed-fraud-token") {
+        if (Err_log === "failed-fraud-token") {
             document.getElementById("err").textContent = "不正なトークンです。"
         }
-        if (status === "failed") {
+        if (Err_log === "failed") {
             document.getElementById("err").textContent = "ユーザー名またはパスワードが正しくありません。"
         }
         setTimeout(() => {
             document.getElementById("err").textContent = ""
-        }, 2000);
+        }, 3000);
     }
 </script>
 
